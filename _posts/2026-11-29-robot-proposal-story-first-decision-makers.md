@@ -1,7 +1,7 @@
 ---
 title: "로봇 제안 발표, 기능 대신 스토리로 의사결정자 설득하는 순서"
 description: "로봇 도입 제안에서 사양표부터 꺼내면 설득이 약해집니다. 의사결정자가 듣고 싶은 순서대로 스토리를 배치하는 다섯 단계와 발표 전 점검 체크리스트를 정리했습니다."
-category: ai-robot
+category: storytelling
 date: 2026-11-29 07:07:00 +0900
 image: "/img/insights/robot-proposal-story-first-decision-makers.webp"
 image_alt: "안내로봇"
