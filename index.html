@@ -322,6 +322,7 @@ footer .foot-links a:hover{color:var(--ink)}
 .car-dots{display:flex;gap:8px}
 .car-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}
 .car-dots i.on{width:20px;border-radius:4px;background:var(--accent)}
+.car-dots.count{font:500 13px var(--mono);color:var(--muted);min-width:5em;justify-content:center;font-variant-numeric:tabular-nums}
 .car-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
 @media (max-width:860px){[data-swipe] .car-pager{display:flex}[data-swipe] .ins-viewport{transition:height .35s ease}}
 @media (max-width:860px) and (prefers-reduced-motion:reduce){[data-swipe] .ins-viewport{transition:none}}
@@ -446,7 +447,7 @@ footer .foot-links a:hover{color:var(--ink)}
       <button class="ins-nav ins-prev" type="button" aria-label="최근 글 보기" hidden><span aria-hidden="true">‹</span></button>
       <div class="ins-viewport">
       <div class="ins-track">
-      {%- for post in site.posts limit:30 %}{% assign pc = site.data.categories | where: "id", post.category | first %}{% assign m = forloop.index0 | modulo: 6 %}
+      {%- for post in site.posts %}{% assign pc = site.data.categories | where: "id", post.category | first %}{% assign m = forloop.index0 | modulo: 6 %}
         {%- if m == 0 %}
         <div class="ins-page">{% endif %}
         <a class="ins-card" href="{{ post.url }}">
@@ -824,7 +825,8 @@ footer .foot-links a:hover{color:var(--ink)}
       box.appendChild(bar);
       var hint=document.createElement('p'); hint.className='car-hint'; hint.textContent='옆으로 밀어서 더 보기'; bar.after(hint);
       var dw=bar.querySelector('.car-dots');
-      pages.forEach(function(){ var d=document.createElement('i'); dw.appendChild(d); dots.push(d); });
+      if(pages.length>8) dw.classList.add('count'); /* 페이지가 많으면 점 대신 '3 / 12'처럼 숫자로 */
+      else pages.forEach(function(){ var d=document.createElement('i'); dw.appendChild(d); dots.push(d); });
       mPrev=bar.firstChild; mNext=bar.lastChild;
       mPrev.addEventListener('click',function(){ go(page-1,true); });
       mNext.addEventListener('click',function(){ go(page+1,true); });
@@ -842,6 +844,7 @@ footer .foot-links a:hover{color:var(--ink)}
       prev.hidden=next.hidden=!on;
       prev.disabled=p<=0; next.disabled=p>=pages.length-1;
       dots.forEach(function(d,i){ d.classList.toggle('on',i===p); });
+      if(dw && dw.classList.contains('count')) dw.textContent=(p+1)+' / '+pages.length;
       if(mPrev){ mPrev.disabled=p<=0; mNext.disabled=p>=pages.length-1; }
       fitHeight();
     }
