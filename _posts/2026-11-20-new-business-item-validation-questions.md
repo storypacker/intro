@@ -104,6 +104,8 @@ published: true
 
 결론은 '계속, 수정, 중단' 셋 중 하나로 고릅니다. '수정'이라면 무엇을 바꿔 다음 2주를 돌릴지까지 정해야 끝난 것입니다. 사업화 여부를 최종 판단할 때는 [사업화 전에 확인할 10가지 질문](/insights/new-business/new-business-item-validation-checklist/)에 이번에 모은 기록을 대어 보시기 바랍니다.
 
+2주 검증에서 '계속'이 나왔다면 다음은 더 긴 실험입니다. 석 달 동안 돈을 덜 쓰고 검증하는 설계는 [신사업 실험 설계, 내년 1분기 12주 동안 돈 덜 쓰고 검증하는 법](/insights/new-business/lean-new-business-experiment-q1-design/)에 정리했습니다.
+
 ## 자주 묻는 질문
 
 ### 2주는 너무 짧지 않나요?
