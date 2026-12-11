@@ -1,0 +1,1 @@
+<figure class="inline-img"><img src="{% include img-url.html src=include.im.src %}" alt="{{ include.im.alt | default: page.title | escape }}" loading="lazy">{% if include.im.caption and include.im.caption != "" %}<figcaption>{{ include.im.caption | escape }}</figcaption>{% endif %}</figure>

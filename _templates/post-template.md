@@ -15,6 +15,8 @@ image_alt: ""                    # 대표 이미지 설명 (무엇이 보이는�
 image_position: "top"            # 글 속 위치: "top"(제목 바로 아래) 또는 "after-intro"(도입 문단 뒤, 첫 소제목 앞)
 image_caption: ""                # 사진 아래 설명글 (선택)
 # 대표 이미지는 위 위치에 자동으로 들어갑니다. 본문에 같은 이미지를 한 번 더 넣지 마세요.
+# 글 중간 이미지(선택, 최대 2개). before_h2: 몇 번째 소제목(##) 바로 앞에 넣을지(숫자) 또는 "end"(글 끝)
+# inline_images: [{"src":"/img/insights/영문주소-2.webp","alt":"무엇이 보이는지","caption":"","before_h2":2}]
 tags: ["스토리텔링", "브랜딩"]
 published: true                  # false 로 바꾸면 사이트에 보이지 않는 임시 글이 됩니다
 ---

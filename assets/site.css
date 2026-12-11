@@ -105,6 +105,8 @@ a{color:inherit}
 .prose blockquote p{margin:.4em 0}
 .prose img{display:block;border-radius:8px;margin:1.6em auto}
 .prose figure{margin:1.6em 0}
+.inline-img img{display:block;width:100%;height:auto;border-radius:8px}
+.inline-img figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
 .prose figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:-1em}
 .prose hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
 .prose code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
