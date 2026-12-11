@@ -348,6 +348,24 @@ footer .foot-links a:hover{color:var(--ink)}
 .ins-prev{left:-23px}
 .ins-next{right:-23px}
 @media (max-width:1220px){.ins-prev{left:-10px}.ins-next{right:-10px}}
+/* 최신 글 한 편 강조 (INSIGHTS 위) */
+.feat-label{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.feat-new{font:700 11px/1 var(--mono);letter-spacing:.08em;color:#fff;background:var(--label);padding:5px 9px;border-radius:999px}
+.feat-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);text-decoration:none;color:inherit;margin-bottom:56px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.feat-card:hover{border-color:var(--accent);box-shadow:0 12px 32px rgba(20,24,31,.12);transform:translateY(-2px)}
+.feat-media{display:block;background:var(--line);min-width:0}
+.feat-media img{display:block;width:100%;height:100%;min-height:100%;aspect-ratio:16/10;object-fit:cover}
+.feat-body{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 36px;min-width:0}
+.feat-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.feat-meta time{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.feat-title{font-family:var(--display);font-size:clamp(22px,2.6vw,32px);line-height:1.35;margin:0;text-wrap:balance}
+.feat-desc{display:block;margin:0;font-size:16px;line-height:1.75;color:var(--muted)}
+.feat-tags{display:flex;flex-wrap:wrap;gap:6px}
+.feat-tags span{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
+.feat-go{align-self:flex-start;margin-top:4px;font-weight:600;font-size:15px;color:var(--bg);background:var(--ink);border-radius:999px;padding:10px 18px}
+.feat-card:hover .feat-go{background:var(--accent)}
+@media (max-width:860px){.feat-card{grid-template-columns:1fr;margin-bottom:40px}.feat-media img{height:auto;aspect-ratio:16/9}.feat-body{padding:22px 20px 24px;gap:12px}.feat-desc{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.feat-card{transition:none}.feat-card:hover{transform:none}}
 .ins-card{display:flex;flex-direction:column;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
 .ins-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
 .ins-body{display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px;flex:1}
@@ -464,6 +482,25 @@ footer .foot-links a:hover{color:var(--ink)}
 {%- if site.posts.size > 0 %}
   <section id="insights" aria-label="인사이트">
     <div class="wrap">
+      {%- comment %} 가장 최근 글 한 편은 크게 따로 보여 주고, 아래 카드 목록은 두 번째 글부터 {% endcomment %}
+      {%- assign fp = site.posts.first %}{% assign fpc = site.data.categories | where: "id", fp.category | first %}
+      {%- assign now_s = site.time | date: "%s" | plus: 0 %}{% assign fp_s = fp.date | date: "%s" | plus: 0 %}{% assign fp_age = now_s | minus: fp_s %}
+      <div class="feat-label"><span class="eyebrow">Latest</span>{% if fp_age < 604800 %}<span class="feat-new">NEW</span>{% endif %}</div>
+      <a class="feat-card" href="{{ fp.url }}">
+        {%- if fp.image and fp.image != "" %}
+        <span class="feat-media"><img src="{{ fp.image }}" alt="{{ fp.image_alt | default: fp.title | escape }}" fetchpriority="high"></span>
+        {%- endif %}
+        <span class="feat-body">
+          <span class="feat-meta">{% if fpc %}<span class="ins-cat">{{ fpc.name }}</span>{% endif %}<time datetime="{{ fp.date | date_to_xmlschema }}">{{ fp.date | date: "%Y.%m.%d" }}</time></span>
+          <h2 class="feat-title">{{ fp.title | escape }}</h2>
+          <span class="feat-desc">{{ fp.description | default: fp.excerpt | strip_html | normalize_whitespace | truncate: 180 | escape }}</span>
+          {%- if fp.tags.size > 0 %}
+          <span class="feat-tags">{% for t in fp.tags limit:3 %}<span>#{{ t | escape }}</span>{% endfor %}</span>
+          {%- endif %}
+          <span class="feat-go">글 읽기 →</span>
+        </span>
+      </a>
+      {%- if site.posts.size > 1 %}
       <div class="ins-head">
         <div class="eyebrow">Insights</div>
         <a class="apps-all" href="/insights/">전체 글 보기 →</a>
@@ -472,7 +509,7 @@ footer .foot-links a:hover{color:var(--ink)}
       <button class="ins-nav ins-prev" type="button" aria-label="최근 글 보기" hidden><span aria-hidden="true">‹</span></button>
       <div class="ins-viewport">
       <div class="ins-track">
-      {%- for post in site.posts %}{% assign pc = site.data.categories | where: "id", post.category | first %}{% assign m = forloop.index0 | modulo: 6 %}
+      {%- for post in site.posts offset:1 %}{% assign pc = site.data.categories | where: "id", post.category | first %}{% assign m = forloop.index0 | modulo: 6 %}
         {%- if m == 0 %}
         <div class="ins-page">{% endif %}
         <a class="ins-card" href="{{ post.url }}">
@@ -493,6 +530,7 @@ footer .foot-links a:hover{color:var(--ink)}
       </div>
       <button class="ins-nav ins-next" type="button" aria-label="이전 글 보기" hidden><span aria-hidden="true">›</span></button>
       </div>
+      {%- endif %}
     </div>
   </section>
 
