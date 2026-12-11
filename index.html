@@ -222,6 +222,17 @@ a.app:hover{border-color:var(--accent);transform:translateY(-2px)}
 .app .go{margin-top:auto;font-weight:600;font-size:14px;color:var(--accent)}
 .mbti-seal{font-family:var(--mono);font-size:15px;letter-spacing:.04em;border-color:var(--accent);color:var(--accent)}
 .mbti-seal small{font-size:8px;letter-spacing:.04em}
+/* 홈 화면 앱 목록은 작게: 이름과 아이콘만 (설명은 앱 모아보기 페이지에) */
+#apps{padding-block:48px}
+#apps .sec-head{margin-bottom:24px}
+#apps h2{font-size:clamp(20px,2.4vw,26px)}
+#apps .app{padding:14px 16px;gap:8px;flex-direction:row;align-items:center}
+#apps .app-top{flex:none;display:block}
+#apps .app-status,#apps .app p,#apps .app .go{display:none}
+#apps .app-icon,#apps .app-seal{width:44px;height:44px;border-radius:10px;font-size:14px}
+#apps .app-seal small{display:none}
+#apps .app h3{font-size:16px;line-height:1.35}
+@media (max-width:560px){#apps .ins-page{grid-template-columns:1fr 1fr;gap:10px}#apps .app{padding:10px;gap:8px}#apps .app-icon,#apps .app-seal{width:36px;height:36px;font-size:12px}#apps .app h3{font-size:13.5px}}
 .app.soon{background:transparent;border-style:dashed}
 .app.soon .app-seal{border-color:var(--line);color:var(--muted)}
 .app.soon .app-status{background:transparent;border:1px solid var(--line);color:var(--muted)}
@@ -377,7 +388,7 @@ footer .foot-links a:hover{color:var(--ink)}
       <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <nav id="mainNav" aria-label="주요 메뉴">
-      <a href="#about">소개</a><a href="#services">컨설팅</a><a href="#process">진행 방식</a><a href="#books">저서</a><a href="#course">강의</a><a href="/insights/">인사이트</a><a href="#apps">앱</a><a href="#contact">문의</a><a href="#shorts">Shorts</a>
+      <a href="#about">소개</a><a href="#services">컨설팅</a><a href="#process">진행 방식</a><a href="#books">저서</a><a href="#course">강의</a><a href="/insights/">인사이트</a><a href="#contact">문의</a><a href="#shorts">Shorts</a><a href="#apps">앱</a>
     </nav>
   </div>
 </header>
@@ -652,6 +663,42 @@ footer .foot-links a:hover{color:var(--ink)}
   </section>
 
 
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <div class="eyebrow" style="color:inherit;opacity:.7">Contact</div>
+          <h2 style="margin:10px 0 16px">다음 사업의 이야기를 함께 만들어 볼까요?</h2>
+          <p>신사업 · AI · 로보틱스 컨설팅, 강연, 출판 관련 문의를 받습니다. 회사 소개와 고민하고 계신 상황을 간단히 적어 보내 주세요.</p>
+        </div>
+        <dl>
+          <dt>Email</dt><dd><span id="email" style="font-size:18px;font-weight:500">storypacker@gmail.com</span><button class="copy" type="button" data-copy="email">복사</button></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="shorts" class="shorts" aria-labelledby="shortsTitle">
+  <div class="wrap">
+    <div class="shorts-head">
+      <div>
+        <div class="eyebrow">YouTube Shorts</div>
+        <h2 id="shortsTitle">1분으로 보는 스토리텔링 마케팅</h2>
+      </div>
+    </div>
+    <div class="shorts-cats" id="shortsCats"><p class="shorts-empty">영상 목록을 불러오는 중이에요.</p></div>
+  </div>
+</section>
+
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Shorts 재생">
+  <button class="player-close" type="button" id="playerClose" aria-label="닫기">×</button>
+  <div class="player-box">
+    <div class="player-frame" id="playerFrame"></div>
+    <div class="player-bar"><span id="playerTitle"></span><a id="playerLink" href="#" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></div>
+  </div>
+</div>
+
   <section id="apps">
     <div class="wrap">
       <div class="sec-head">
@@ -893,42 +940,6 @@ footer .foot-links a:hover{color:var(--ink)}
   });
 })();
 </script>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <div class="grid">
-        <div>
-          <div class="eyebrow" style="color:inherit;opacity:.7">Contact</div>
-          <h2 style="margin:10px 0 16px">다음 사업의 이야기를 함께 만들어 볼까요?</h2>
-          <p>신사업 · AI · 로보틱스 컨설팅, 강연, 출판 관련 문의를 받습니다. 회사 소개와 고민하고 계신 상황을 간단히 적어 보내 주세요.</p>
-        </div>
-        <dl>
-          <dt>Email</dt><dd><span id="email" style="font-size:18px;font-weight:500">storypacker@gmail.com</span><button class="copy" type="button" data-copy="email">복사</button></dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-</main>
-
-<section id="shorts" class="shorts" aria-labelledby="shortsTitle">
-  <div class="wrap">
-    <div class="shorts-head">
-      <div>
-        <div class="eyebrow">YouTube Shorts</div>
-        <h2 id="shortsTitle">1분으로 보는 스토리텔링 마케팅</h2>
-      </div>
-    </div>
-    <div class="shorts-cats" id="shortsCats"><p class="shorts-empty">영상 목록을 불러오는 중이에요.</p></div>
-  </div>
-</section>
-
-<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Shorts 재생">
-  <button class="player-close" type="button" id="playerClose" aria-label="닫기">×</button>
-  <div class="player-box">
-    <div class="player-frame" id="playerFrame"></div>
-    <div class="player-bar"><span id="playerTitle"></span><a id="playerLink" href="#" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></div>
-  </div>
-</div>
 
 <footer>
   <div class="wrap"><span class="foot-logo"><img src="img/logo-script.png" alt="Story Packer — Amazing Story Creation" width="448" height="156"></span><span>© 2026 스토리패커 (Storypacker) · 박희선</span><nav class="foot-links" aria-label="사이트 정책"><a href="/insights/">인사이트</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="#contact">문의</a></nav></div>

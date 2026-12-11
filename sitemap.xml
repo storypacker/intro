@@ -12,9 +12,6 @@ permalink: /sitemap.xml
 {%- for post in site.posts %}
   <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{% if post.updated %}{{ post.updated | date: "%Y-%m-%d" }}{% else %}{{ post.date | date: "%Y-%m-%d" }}{% endif %}</lastmod></url>
 {%- endfor %}
-{%- for f in site.static_files %}{% if f.name == 'index.html' and f.path contains '/apps/' %}
-  <url><loc>{{ f.path | absolute_url }}</loc></url>
-{%- endif %}{% endfor %}
   <url><loc>{{ '/privacy.html' | absolute_url }}</loc></url>
   <url><loc>{{ '/terms.html' | absolute_url }}</loc></url>
 </urlset>
