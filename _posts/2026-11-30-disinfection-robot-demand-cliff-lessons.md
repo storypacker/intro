@@ -3,6 +3,7 @@ title: "방역 로봇은 왜 코로나 이후 사라졌나, 수요 절벽에서 
 description: "팬데믹 때 급증했던 방역 로봇 수요가 왜 빠르게 꺼졌는지 살펴보고, 사건이 만든 수요와 구조가 만든 수요를 가려내는 다섯 가지 질문과 이미 올라탄 수요에서 다음 수를 두는 기준을 정리합니다."
 category: ai-robot
 date: 2026-11-30 21:27:00 +0900
+updated: 2026-12-11 16:00:00 +0900
 image: "/img/insights/disinfection-robot-demand-cliff-lessons.webp"
 image_alt: "방역로봇"
 image_position: "top"
@@ -32,7 +33,7 @@ published: true
 
 ## 같은 시기에 컸던 배송 로봇은 왜 버텼을까
 
-팬데믹은 배송 로봇에도 큰 기회였습니다. 미국의 스타십 테크놀로지스는 비대면 수요가 늘어나는 상황을 적극 활용해 앱 호출형 배달 서비스를 확장했습니다. 제 책에 정리한 바로는 2025년 기준 누적 500만 건 이상의 배달을 완료했습니다.
+팬데믹은 배송 로봇에도 큰 기회였습니다. 미국의 스타십 테크놀로지스는 비대면 수요가 늘어나는 상황을 적극 활용해 앱 호출형 배달 서비스를 확장했습니다. 회사 발표로는 2025년 4월 누적 배달 800만 건을 넘었고([스타십 발표](https://www.starship.xyz/press/starship-technologies-surpasses-8-million-deliveries/)), 2026년 4월에는 1,000만 건을 넘었습니다([스타십 발표](https://starship.xyz/press/autonomous-delivery-moves-into-the-mainstream-as-starship-technologies-passes-10-million-deliveries/)).
 
 차이는 수요의 뿌리에 있습니다. 배송과 물류 수요는 팬데믹 전부터 꾸준히 늘고 있었습니다. 노동 인구 감소와 인건비 상승이라는 흐름도 그대로였습니다. 팬데믹은 이미 있던 수요에 가속을 붙였을 뿐입니다. 키오스크와 셀프 계산대처럼 비대면 방식은 팬데믹이 끝난 뒤에도 일상으로 자리 잡았습니다. 물론 국내에서는 아파트 보안 게이트와 엘리베이터 같은 장벽이 여전히 남아 있습니다. 그래도 수요의 근거 자체가 사라지지는 않았습니다.
 
