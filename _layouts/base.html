@@ -6,6 +6,7 @@
 {%- assign desc = page.description | default: site.description | strip_html | normalize_whitespace | escape -%}
 {%- if page.image and page.image != "" -%}{%- capture share_image -%}{% include img-url.html src=page.image %}{%- endcapture -%}{%- assign share_image = share_image | strip | absolute_url -%}{%- else -%}{%- assign share_image = site.og_image | absolute_url -%}{%- endif %}
 <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title }}</title>
+<meta name="naver-site-verification" content="ecd72195952c6a342b1aa85e3b97f8282f453f28">
 <meta name="description" content="{{ desc }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
