@@ -27,13 +27,25 @@ layout: base
   <figure class="cover"><img src="{% include img-url.html src=page.image %}" alt="{{ page.image_alt | default: page.title | escape }}">{% if page.image_caption and page.image_caption != "" %}<figcaption>{{ page.image_caption | escape }}</figcaption>{% endif %}</figure>
   {%- endif -%}{%- endcapture -%}
   {%- if cover_pos != "after-intro" %}{{ cover_html }}{% endif %}
+  {%- comment -%} 글 중간 이미지: inline_images: [{"src","alt","caption","before_h2": 소제목 번호 또는 "end"}] {%- endcomment -%}
+  {%- assign inl = page.inline_images -%}
+  {%- assign split_body = false -%}
+  {%- if cover_pos == "after-intro" and cover_html != "" -%}{%- assign split_body = true -%}{%- endif -%}
+  {%- if inl and inl.size > 0 -%}{%- assign split_body = true -%}{%- endif -%}
   <div class="prose">
-{%- if cover_pos == "after-intro" and cover_html != "" and content contains "<h2" -%}
+{%- if split_body and content contains "<h2" -%}
 {%- assign parts = content | split: "<h2" -%}
-{{ parts[0] }}{{ cover_html }}{% for part in parts offset: 1 %}<h2{{ part }}{% endfor %}
+{{ parts[0] }}{% if cover_pos == "after-intro" %}{{ cover_html }}{% endif %}
+{%- for part in parts offset: 1 -%}
+{%- assign hn = forloop.index -%}
+{%- for im in inl -%}{%- if im.before_h2 == hn and im.src and im.src != "" -%}{% include inline-figure.html im=im %}{%- endif -%}{%- endfor -%}
+<h2{{ part }}
+{%- endfor -%}
+{%- for im in inl -%}{%- if im.before_h2 == "end" and im.src and im.src != "" -%}{% include inline-figure.html im=im %}{%- endif -%}{%- endfor -%}
 {%- else -%}
 {%- if cover_pos == "after-intro" %}{{ cover_html }}{% endif %}
 {{ content }}
+{%- for im in inl -%}{%- if im.src and im.src != "" -%}{% include inline-figure.html im=im %}{%- endif -%}{%- endfor -%}
 {%- endif %}
   </div>
   {%- if page.tags and page.tags.size > 0 %}
