@@ -74,7 +74,7 @@ a{color:inherit}
 
 /* 글 페이지 */
 .post{max-width:760px;padding-block:36px 72px}
-.post-head h1{font-family:var(--display);font-size:clamp(28px,4.6vw,40px);line-height:1.35;margin:10px 0 14px;text-wrap:balance}
+.post-head h1{font-family:var(--body);font-weight:700;letter-spacing:-.01em;font-size:clamp(28px,4.6vw,40px);line-height:1.35;margin:10px 0 14px;text-wrap:balance}
 .post-head .lede{font-size:18px}
 .post-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .share{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
@@ -94,8 +94,8 @@ a{color:inherit}
 .prose{font-size:17px;line-height:1.9;margin-top:32px}
 .prose>*:first-child{margin-top:0}
 .prose p{margin:0 0 1.25em}
-.prose h2{font-family:var(--display);font-size:26px;line-height:1.4;margin:2.2em 0 .7em}
-.prose h3{font-size:20px;line-height:1.5;margin:1.8em 0 .6em}
+.prose h2{font-family:var(--body);font-weight:700;letter-spacing:-.01em;font-size:25px;line-height:1.4;margin:2.2em 0 .7em}
+.prose h3{font-family:var(--body);font-weight:700;font-size:20px;line-height:1.5;margin:1.8em 0 .6em}
 .prose h4{font-size:17px;margin:1.6em 0 .5em}
 .prose a{color:var(--accent);text-underline-offset:3px}
 .prose strong{font-weight:600}
